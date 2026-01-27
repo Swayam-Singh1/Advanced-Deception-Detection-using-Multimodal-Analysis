@@ -1,4 +1,3 @@
-```markdown
 # Advanced Multimodal Deception Detection
 
 A real-time AI system for detecting deceptive behavior using **text, audio, and visual cues**, based on a **peer-reviewed IEEE conference publication**.
@@ -153,5 +152,4 @@ Artificial Intelligence and Telecommunication Engineering (RMKMATE)**
 AI · Data · Security Engineering
 ```
 
----
 
