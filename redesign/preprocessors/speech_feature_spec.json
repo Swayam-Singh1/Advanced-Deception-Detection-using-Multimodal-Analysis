@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "target_sr": 16000,
+  "feature_names": [
+    "rms_mean",
+    "rms_std",
+    "zcr_mean",
+    "pitch_mean",
+    "pitch_std",
+    "pitch_range",
+    "spectral_centroid_mean",
+    "spectral_bandwidth_mean",
+    "speaking_rate_proxy",
+    "pause_ratio",
+    "filler_rate"
+  ],
+  "notes": "Identical extract_speech_features() used offline and in runtime/demo.py. filler_rate uses transcript when available."
+}

@@ -1,0 +1,27 @@
+# Raw media (re-download from Mihalcea; ~262MB extracted)
+/data/real-life-trial/
+*.mp4
+*.wav
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Caches / notebooks
+.ipynb_checkpoints/
+.cache/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Heavy local caches (models/metrics/preprocessors ARE committed)
+redesign/artifacts/
+*.tmp
+redesign/Results/demo_predictions.jsonl

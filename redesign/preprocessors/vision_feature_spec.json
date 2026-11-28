@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "backend": "mediapipe==0.10.14 FaceMesh + Hands",
+  "max_frames": 32,
+  "frame_stride": 4,
+  "gender": "omitted",
+  "feature_names": [
+    "ear_mean",
+    "ear_std",
+    "blink_rate",
+    "mouth_open_mean",
+    "mouth_open_std",
+    "head_pitch_proxy_mean",
+    "head_pitch_proxy_std",
+    "gaze_x_mean",
+    "gaze_x_std",
+    "eyebrow_lift_mean",
+    "hand_activity",
+    "face_detect_rate"
+  ],
+  "notes": "Shared VisionSession / extract_vision_features_from_frames for train cache and live windows."
+}
