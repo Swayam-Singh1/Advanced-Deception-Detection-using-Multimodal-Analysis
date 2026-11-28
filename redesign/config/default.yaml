@@ -1,0 +1,76 @@
+# DDUMA redesign — score-then-fuse defaults
+seed: 42
+label_coding:
+  truthful: 0
+  deceptive: 1
+
+paths:
+  raw_root: data/real-life-trial/Real-life_Deception_Detection_2016
+  redesign_root: redesign
+  canonical_jsonl: redesign/data/canonical_samples.jsonl
+  canonical_parquet: redesign/data/canonical_samples.parquet
+  splits: redesign/data/splits.json
+  exclusions: redesign/data/exclusions.json
+  feature_cache: redesign/artifacts/feature_cache
+  models: redesign/models
+  preprocessors: redesign/preprocessors
+  metrics: redesign/metrics
+  results: redesign/Results
+  runtime_log: redesign/Results/demo_predictions.jsonl
+
+splits:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  strategy: stratified_label  # no speaker IDs in Real-life Trial release
+
+text:
+  max_features: 5000
+  ngram_range: [1, 2]
+  min_df: 1
+
+speech:
+  target_sr: 16000
+  feature_names:
+    - rms_mean
+    - rms_std
+    - zcr_mean
+    - pitch_mean
+    - pitch_std
+    - pitch_range
+    - spectral_centroid_mean
+    - spectral_bandwidth_mean
+    - speaking_rate_proxy
+    - pause_ratio
+    - filler_rate  # from transcript when available; else 0 at audio-only path
+
+vision:
+  max_frames: 32
+  frame_stride: 4
+  min_face_frac: 0.05
+  # Gender omitted (locked decision)
+  feature_names:
+    - ear_mean
+    - ear_std
+    - blink_rate
+    - mouth_open_mean
+    - mouth_open_std
+    - head_pitch_proxy_mean
+    - head_pitch_proxy_std
+    - gaze_x_mean
+    - gaze_x_std
+    - eyebrow_lift_mean
+    - hand_activity
+    - face_detect_rate
+
+fusion:
+  method: logistic_stacking
+  # Uncertain abstention band on calibrated p_fuse (tuned on val)
+  tau_truth_init: 0.40
+  tau_lie_init: 0.60
+
+runtime:
+  window_sec: 4.0
+  hop_sec: 2.0
+  headless_default: true
+  stub_mic_cam: true  # structure real; devices optional on headless VMs

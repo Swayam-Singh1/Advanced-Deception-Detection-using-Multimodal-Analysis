@@ -1,0 +1,309 @@
+{
+  "dataset": "real-life-trial",
+  "n_test": 19,
+  "label_coding": {
+    "truthful": 0,
+    "deceptive": 1
+  },
+  "modalities": {
+    "text": {
+      "accuracy": 0.5789473684210527,
+      "precision": 0.625,
+      "recall": 0.5,
+      "f1": 0.5555555555555556,
+      "confusion_matrix": [
+        [
+          6,
+          3
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n": 19,
+      "base_rate_deceptive": 0.5263157894736842,
+      "roc_auc": 0.7222222222222222,
+      "pr_auc": 0.7543506493506493
+    },
+    "speech": {
+      "accuracy": 0.2631578947368421,
+      "precision": 0.3,
+      "recall": 0.3,
+      "f1": 0.3,
+      "confusion_matrix": [
+        [
+          2,
+          7
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "n": 19,
+      "base_rate_deceptive": 0.5263157894736842,
+      "roc_auc": 0.26666666666666666,
+      "pr_auc": 0.44434241712879485
+    },
+    "vision": {
+      "accuracy": 0.5263157894736842,
+      "precision": 0.5555555555555556,
+      "recall": 0.5,
+      "f1": 0.5263157894736842,
+      "confusion_matrix": [
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n": 19,
+      "base_rate_deceptive": 0.5263157894736842,
+      "roc_auc": 0.5555555555555556,
+      "pr_auc": 0.56979709832651
+    }
+  },
+  "fusion": {
+    "method": "logistic_stacking",
+    "forced_choice": {
+      "accuracy": 0.7368421052631579,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "confusion_matrix": [
+        [
+          4,
+          5
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "n": 19,
+      "base_rate_deceptive": 0.5263157894736842,
+      "roc_auc": 0.7333333333333334,
+      "pr_auc": 0.7667957042957042,
+      "threshold": 0.5003397481868674
+    },
+    "selective_prediction": {
+      "tau_truth": 0.15,
+      "tau_lie": 0.5004130882640782,
+      "coverage": 0.21052631578947367,
+      "n_decided": 4,
+      "n_uncertain": 15,
+      "metrics_on_decided": {
+        "accuracy": 0.75,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571428571428571,
+        "confusion_matrix": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "n": 4,
+        "base_rate_deceptive": 0.75,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      }
+    },
+    "coef": {
+      "intercept": -0.0322540947122202,
+      "weights": {
+        "text": 0.12059890200167085,
+        "speech": -0.04886106655400254,
+        "vision": -0.0040987044854461415
+      }
+    }
+  },
+  "per_sample": [
+    {
+      "sample_id": "trial_lie_007",
+      "label": 1,
+      "p_text": 0.5003162008569568,
+      "p_speech": 0.5008386969566345,
+      "p_vision": 0.5039879679679871,
+      "p_fuse": 0.5003865697017359,
+      "decision": "Uncertain"
+    },
+    {
+      "sample_id": "trial_lie_008",
+      "label": 1,
+      "p_text": 0.4995827826046489,
+      "p_speech": 0.4991183280944824,
+      "p_vision": 0.5038079619407654,
+      "p_fuse": 0.5003856565555419,
+      "decision": "Uncertain"
+    },
+    {
+      "sample_id": "trial_lie_014",
+      "label": 1,
+      "p_text": 0.501262694029971,
+      "p_speech": 0.4972178339958191,
+      "p_vision": 0.49845555424690247,
+      "p_fuse": 0.5004650048928112,
+      "decision": "Lie"
+    },
+    {
+      "sample_id": "trial_lie_017",
+      "label": 1,
+      "p_text": 0.4984259248646837,
+      "p_speech": 0.4972900152206421,
+      "p_vision": 0.5019503831863403,
+      "p_fuse": 0.5003750143642429,
+      "decision": "Uncertain"
+    },
+    {
+      "sample_id": "trial_lie_035",
+      "label": 1,
+      "p_text": 0.49915829447194976,
+      "p_speech": 0.5003939867019653,
+      "p_vision": 0.5029411911964417,
+      "p_fuse": 0.5003581640193349,
+      "decision": "Uncertain"
+    },
+    {
+      "sample_id": "trial_lie_036",
+      "label": 1,
+      "p_text": 0.5009227683926096,
+      "p_speech": 0.5008350014686584,
+      "p_vision": 0.5046566128730774,
+      "p_fuse": 0.5004042175322986,
+      "decision": "Uncertain"
+    },
+    {
+      "sample_id": "trial_lie_040",
+      "label": 1,
+      "p_text": 0.49999185033142984,
+      "p_speech": 0.49967285990715027,
+      "p_vision": 0.4994167983531952,
+      "p_fuse": 0.5003957155955955,
+      "decision": "Uncertain"
+    },
+    {
+      "sample_id": "trial_lie_044",
+      "label": 1,
+      "p_text": 0.4984324251931661,
+      "p_speech": 0.4993550777435303,
+      "p_vision": 0.49361953139305115,
+      "p_fuse": 0.5003585214917992,
+      "decision": "Uncertain"
+    },
+    {
+      "sample_id": "trial_lie_047",
+      "label": 1,
+      "p_text": 0.5019530109044306,
+      "p_speech": 0.4992986023426056,
+      "p_vision": 0.49562594294548035,
+      "p_fuse": 0.5004633000535179,
+      "decision": "Lie"
+    },
+    {
+      "sample_id": "trial_lie_050",
+      "label": 1,
+      "p_text": 0.5008389871809793,
+      "p_speech": 0.499231219291687,
+      "p_vision": 0.4983195662498474,
+      "p_fuse": 0.5004277755827309,
+      "decision": "Lie"
+    },
+    {
+      "sample_id": "trial_truth_008",
+      "label": 0,
+      "p_text": 0.5000571470391397,
+      "p_speech": 0.5001819729804993,
+      "p_vision": 0.4926305115222931,
+      "p_fuse": 0.5003984190658324,
+      "decision": "Uncertain"
+    },
+    {
+      "sample_id": "trial_truth_015",
+      "label": 0,
+      "p_text": 0.4999022790732326,
+      "p_speech": 0.5002284049987793,
+      "p_vision": 0.4994135797023773,
+      "p_fuse": 0.5003862322191976,
+      "decision": "Uncertain"
+    },
+    {
+      "sample_id": "trial_truth_019",
+      "label": 0,
+      "p_text": 0.498445910373916,
+      "p_speech": 0.5016946196556091,
+      "p_vision": 0.5049986839294434,
+      "p_fuse": 0.500318690010432,
+      "decision": "Uncertain"
+    },
+    {
+      "sample_id": "trial_truth_021",
+      "label": 0,
+      "p_text": 0.5007465884096072,
+      "p_speech": 0.5002345442771912,
+      "p_vision": 0.504673421382904,
+      "p_fuse": 0.5004062232742751,
+      "decision": "Uncertain"
+    },
+    {
+      "sample_id": "trial_truth_029",
+      "label": 0,
+      "p_text": 0.49819780333298447,
+      "p_speech": 0.5035282373428345,
+      "p_vision": 0.4978313744068146,
+      "p_fuse": 0.5002961557017356,
+      "decision": "Uncertain"
+    },
+    {
+      "sample_id": "trial_truth_039",
+      "label": 0,
+      "p_text": 0.5012021190886431,
+      "p_speech": 0.5004844069480896,
+      "p_vision": 0.5000330805778503,
+      "p_fuse": 0.5004216600958934,
+      "decision": "Lie"
+    },
+    {
+      "sample_id": "trial_truth_043",
+      "label": 0,
+      "p_text": 0.4983754215678348,
+      "p_speech": 0.4991680085659027,
+      "p_vision": 0.49765193462371826,
+      "p_fuse": 0.5003549560425402,
+      "decision": "Uncertain"
+    },
+    {
+      "sample_id": "trial_truth_052",
+      "label": 0,
+      "p_text": 0.4981376697094457,
+      "p_speech": 0.4998430609703064,
+      "p_vision": 0.4982687830924988,
+      "p_fuse": 0.5003389098819883,
+      "decision": "Uncertain"
+    },
+    {
+      "sample_id": "trial_truth_060",
+      "label": 0,
+      "p_text": 0.49746885731185225,
+      "p_speech": 0.500093400478363,
+      "p_vision": 0.5005455613136292,
+      "p_fuse": 0.5003133544585497,
+      "decision": "Uncertain"
+    }
+  ],
+  "honesty_notes": [
+    "Metrics regenerated by eval.py on frozen stratified test split.",
+    "N=121 Real-life Trial; no speaker IDs → stratified splits may leak speakers across splits.",
+    "Student-scale models (TF-IDF+LR text; MLP/LR speech & vision; logistic stacking fusion).",
+    "Do not compare these numbers to legacy unverifiable 85%/82%/84% claims.",
+    "Not suitable for employment, interrogation, or high-stakes decisions."
+  ]
+}
