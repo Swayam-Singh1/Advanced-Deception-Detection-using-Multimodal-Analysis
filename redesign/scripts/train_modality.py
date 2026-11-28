@@ -22,7 +22,6 @@ from sklearn.metrics import (
 from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.utils.class_weight import compute_sample_weight
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from features.calibration import fit_platt  # noqa: E402
@@ -143,11 +142,9 @@ def _train_tabular(
             ("clf", clf),
         ]
     )
-    sw = compute_sample_weight("balanced", y_train) if use_mlp else None
-    if sw is not None:
-        pipe.fit(X_train, y_train, clf__sample_weight=sw)
-    else:
-        pipe.fit(X_train, y_train)
+    # MLPClassifier.fit does not accept sample_weight (sklearn); labels are near-balanced.
+    # LogisticRegression path already uses class_weight="balanced".
+    pipe.fit(X_train, y_train)
 
     calibrated = fit_platt(pipe, X_val, y_val, int(cfg["seed"]))
     p_val = calibrated.predict_proba(X_val)[:, 1]
